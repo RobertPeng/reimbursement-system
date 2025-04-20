@@ -64,12 +64,12 @@ npm install
 
 ```
 PORT=3000
-DB_USER=postgres
+DB_USER=peng
 DB_HOST=localhost
 DB_NAME=reimbursement_system
-DB_PASSWORD=你的数据库密码
+DB_PASSWORD=
 DB_PORT=5432
-JWT_SECRET=你的密钥
+JWT_SECRET=your_secret_key_change_this_in_production
 ```
 
 3. 启动后端服务器：
