@@ -48,7 +48,7 @@ reimbursement-system/
 1. 创建PostgreSQL数据库并运行初始化脚本：
 
 ```bash
-psql -U postgres -f database/init.sql
+psql -d postgres -f database/init.sql
 ```
 
 ### 后端设置

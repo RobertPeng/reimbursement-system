@@ -1,82 +1,5 @@
 <script setup lang="ts">
 import TheWelcome from '../components/TheWelcome.vue'
-</script>
-
-<template>
-  <div class="home-container">
-    <AppHeader />
-    
-    <div class="dashboard">
-      <h1>报销系统主页</h1>
-      
-      <div class="stats-cards">
-        <div class="stat-card">
-          <h3>待处理报销单</h3>
-          <div class="stat-number">{{ pendingCount }}</div>
-          <RouterLink to="/reimbursements" class="card-link">查看详情</RouterLink>
-        </div>
-        
-        <div class="stat-card">
-          <h3>本月报销总额</h3>
-          <div class="stat-number">¥{{ formatAmount(monthlyTotal) }}</div>
-          <RouterLink to="/reimbursements" class="card-link">查看详情</RouterLink>
-        </div>
-        
-        <div class="stat-card">
-          <h3>待审批报销单</h3>
-          <div class="stat-number">{{ pendingApprovalCount }}</div>
-          <RouterLink to="/reimbursements" class="card-link">查看详情</RouterLink>
-        </div>
-      </div>
-      
-      <div class="action-buttons">
-        <RouterLink to="/reimbursements/new" class="action-button primary">
-          新建报销单
-        </RouterLink>
-        
-        <RouterLink to="/reimbursements" class="action-button secondary">
-          查看我的报销
-        </RouterLink>
-      </div>
-      
-      <div v-if="recentReimbursements.length > 0" class="recent-list">
-        <h2>最近的报销单</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>编号</th>
-              <th>标题</th>
-              <th>金额</th>
-              <th>状态</th>
-              <th>创建日期</th>
-              <th>操作</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="item in recentReimbursements" :key="item.id">
-              <td>{{ item.form_number }}</td>
-              <td>{{ item.title }}</td>
-              <td>¥{{ formatAmount(item.total_amount) }}</td>
-              <td>
-                <span :class="'status-badge ' + item.status">
-                  {{ getStatusText(item.status) }}
-                </span>
-              </td>
-              <td>{{ formatDate(item.created_at) }}</td>
-              <td>
-                <RouterLink :to="`/reimbursements/${item.id}`" class="view-button">
-                  查看
-                </RouterLink>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-</template>
-
-<script setup>
 import { ref, onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import axios from 'axios'
@@ -157,6 +80,80 @@ const getStatusText = (status) => {
   return statusMap[status] || status
 }
 </script>
+
+<template>
+  <div class="home-container">
+    <AppHeader />
+    
+    <div class="dashboard">
+      <h1>报销系统主页</h1>
+      
+      <div class="stats-cards">
+        <div class="stat-card">
+          <h3>待处理报销单</h3>
+          <div class="stat-number">{{ pendingCount }}</div>
+          <RouterLink to="/reimbursements" class="card-link">查看详情</RouterLink>
+        </div>
+        
+        <div class="stat-card">
+          <h3>本月报销总额</h3>
+          <div class="stat-number">¥{{ formatAmount(monthlyTotal) }}</div>
+          <RouterLink to="/reimbursements" class="card-link">查看详情</RouterLink>
+        </div>
+        
+        <div class="stat-card">
+          <h3>待审批报销单</h3>
+          <div class="stat-number">{{ pendingApprovalCount }}</div>
+          <RouterLink to="/reimbursements" class="card-link">查看详情</RouterLink>
+        </div>
+      </div>
+      
+      <div class="action-buttons">
+        <RouterLink to="/reimbursements/new" class="action-button primary">
+          新建报销单
+        </RouterLink>
+        
+        <RouterLink to="/reimbursements" class="action-button secondary">
+          查看我的报销
+        </RouterLink>
+      </div>
+      
+      <div v-if="recentReimbursements.length > 0" class="recent-list">
+        <h2>最近的报销单</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>编号</th>
+              <th>标题</th>
+              <th>金额</th>
+              <th>状态</th>
+              <th>创建日期</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="item in recentReimbursements" :key="item.id">
+              <td>{{ item.form_number }}</td>
+              <td>{{ item.title }}</td>
+              <td>¥{{ formatAmount(item.total_amount) }}</td>
+              <td>
+                <span :class="'status-badge ' + item.status">
+                  {{ getStatusText(item.status) }}
+                </span>
+              </td>
+              <td>{{ formatDate(item.created_at) }}</td>
+              <td>
+                <RouterLink :to="`/reimbursements/${item.id}`" class="view-button">
+                  查看
+                </RouterLink>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</template>
 
 <style scoped>
 .home-container {
